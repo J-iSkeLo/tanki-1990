@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Танчики 1990 — Классика на двоих</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%2311131a'/%3E%3Crect x='2' y='4' width='3' height='10' fill='%239e6810'/%3E%3Crect x='11' y='4' width='3' height='10' fill='%239e6810'/%3E%3Crect x='5' y='5' width='6' height='8' fill='%23ffd94a'/%3E%3Crect x='7' y='1' width='2' height='6' fill='%23fff1a6'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-badge">8-BIT</span>
+        <h1>Танчики 1990 — На двоих</h1>
+      </div>
+      <div class="toolbar">
+        <button id="btn-pause" class="btn" type="button" disabled>⏸ Пауза</button>
+        <button id="btn-sound" class="btn active" type="button">🔊 Звук: Вкл</button>
+        <button id="btn-crt" class="btn active" type="button">📺 CRT: Вкл</button>
+        <button id="btn-fullscreen" class="btn" type="button">⛶ На весь экран</button>
+      </div>
+    </header>
+
+    <main id="arcade-cabinet" class="arcade-cabinet crt-on">
+      <div id="tv-stage" class="tv-stage">
+        <canvas id="game-canvas" width="512" height="416" aria-label="Игровое поле Танчики 1990"></canvas>
+        <div class="crt-overlay" aria-hidden="true"></div>
+      </div>
+
+      <section class="controller-dock" aria-label="Статус геймпадов">
+        <div id="pad-1-card" class="pad-card p1">
+          <span class="pad-dot" aria-hidden="true"></span>
+          <div class="pad-meta">
+            <div class="pad-title">ИГРОК 1 (Жёлтый)</div>
+            <div id="pad-1-status" class="pad-status">Ждём кнопку (или WASD + Пробел)</div>
+          </div>
+        </div>
+
+        <button id="btn-swap" class="btn btn-swap" type="button" title="Поменять контроллеры местами">
+          ⇄ 1P ↔ 2P
+        </button>
+
+        <div id="pad-2-card" class="pad-card p2">
+          <span class="pad-dot" aria-hidden="true"></span>
+          <div class="pad-meta">
+            <div class="pad-title">ИГРОК 2 (Зелёный)</div>
+            <div id="pad-2-status" class="pad-status">Ждём кнопку (или Стрелки + Enter)</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="info-grid">
+      <div class="info-card">
+        <h2>🎮 Подключение контроллеров на Mac</h2>
+        <ul class="hint-list">
+          <li><strong>Bluetooth / USB:</strong> подключите два геймпада (PS5, PS4, Xbox, Switch, 8BitDo или USB) к Mac и <strong>нажмите любую кнопку на каждом</strong> — индикаторы выше сразу загорятся.</li>
+          <li><strong>Управление:</strong> крестовина или левый стик — движение, любая кнопка действия (A/B/X/Y/✕/○/R1/R2) — выстрел, <strong>Start / Options</strong> — пауза и старт.</li>
+          <li><strong>Клавиатура:</strong> Игрок 1 — <code>W A S D</code> + <code>Пробел</code>, Игрок 2 — <code>↑ ↓ ← →</code> + <code>Enter</code>, пауза — <code>P</code>.</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <h2>⭐ Бонусы на поле (мигающие враги)</h2>
+        <div class="bonus-grid">
+          <div class="bonus-item"><span>⭐</span><span><span class="bonus-tag">Звезда</span> — апгрейд пушки (3★ бьют бетон!)</span></div>
+          <div class="bonus-item"><span>🪖</span><span><span class="bonus-tag">Каска</span> — броня-щит на 10 сек</span></div>
+          <div class="bonus-item"><span>⏱</span><span><span class="bonus-tag">Часы</span> — заморозка всех врагов</span></div>
+          <div class="bonus-item"><span>🛡</span><span><span class="bonus-tag">Лопата</span> — бетон вокруг базы-орла</span></div>
+          <div class="bonus-item"><span>💣</span><span><span class="bonus-tag">Граната</span> — взрыв всех врагов</span></div>
+          <div class="bonus-item"><span>💚</span><span><span class="bonus-tag">Танк</span> — дополнительная жизнь</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/audio.js"></script>
+  <script src="/levels.js"></script>
+  <script src="/sprites.js"></script>
+  <script src="/input.js"></script>
+  <script src="/game.js"></script>
+</body>
+</html>

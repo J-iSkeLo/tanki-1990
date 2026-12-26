@@ -1,0 +1,12 @@
+{
+  "name": "tanki-1990",
+  "version": "1.0.0",
+  "description": "Классические 8-битные Танчики на двоих с поддержкой геймпадов",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
